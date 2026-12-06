@@ -1,0 +1,153 @@
+body {
+    background: linear-gradient(to right, #fff8dc, #f5deb3);
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    color: brown;
+}
+
+p {
+    color: gray;
+    font-size: 18px;
+}
+.card {
+    background-color: white;
+    border: 2px solid brown;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 12px;
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.card {
+    background-color: white;
+    border: 2px solid brown;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.card h3 {
+    color: brown;
+    margin-top: 0;
+    font-size: 22px;
+}
+.card p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+nav {
+    background-color: brown;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: white;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    color: rgba(255, 68, 0, 0.881) !important;
+}
+nav a {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: white;
+    color: brown !important;
+}
+footer {
+    background-color: brown;
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px;
+    color: white;
+}
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.card img {
+    transition: transform 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.03);
+}
+.card img.mainecoon-img {
+    object-fit: contain;
+    background-color: white;
+}
+#searchInput {
+    width: 80%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 20px;
+    border: 2px solid brown;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .card img {
+        height: 180px;
+    }
+
+    #searchInput {
+        width: 85%;
+        box-sizing: border-box;
+    }
+}

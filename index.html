@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catpedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>Catpedia</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cats">Cat Breeds</a></li>
+        </ul>
+    </nav>
+
+    <h1 id="home">Welcome to Catpedia!</h1>
+    <p>Website Yang Mengenalkan Berbagai jenis kucing.</p>
+
+    <h2 id="cats">Popular Cat Breeds</h2>
+
+    <input type="text" id="searchInput"
+        placeholder="Search cat breeds...">
+
+    <button id="clearButton">Clear Search</button>
+    <select id="categoryFilter">
+    <option value="all">All Cats</option>
+    <option value="persian">Persian</option>
+    <option value="maine coon">Maine Coon</option>
+    <option value="siamese">Siamese</option>
+</select>
+
+    <p id="noResults" style="display: none;">
+        No cat breeds found!
+    </p>
+
+    <div class="card" data-name="persian">
+        <h3>Persian Cat</h3>
+        <img src="images/persian.jpg" alt="Persian Cat">
+        <p>Kucing berbulu panjang dengan wajah cenderung datar.</p>
+    </div>
+
+    <div class="card" data-name="maine coon">
+        <h3>Maine Coon</h3>
+        <img src="images/mainecoon.jpg" alt="Maine Coon" class="mainecoon-img">
+        <p>Kucing berukuran besar dengan bulu tebal.</p>
+    </div>
+
+    <div class="card" data-name="siamese">
+        <h3>Siamese Cat</h3>
+        <img src="images/Siamese.jpg" alt="Siamese Cat">
+        <p>Kucing dengan tubuh ramping dan mata biru.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Catpedia. All Rights Reserved.</p>
+        <p>Made with love for cat lovers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
