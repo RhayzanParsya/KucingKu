@@ -1,6 +1,12 @@
+
+/* PENGATURAN UMUM */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: linear-gradient(to right, #fff8dc, #f5deb3);
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     text-align: center;
     margin: 0;
 }
@@ -13,45 +19,17 @@ p {
     color: gray;
     font-size: 18px;
 }
-.card {
-    background-color: white;
-    border: 2px solid brown;
-    padding: 20px;
-    margin: 15px;
-    border-radius: 12px;
-}
-.card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-.card {
-    background-color: white;
-    border: 2px solid brown;
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 12px;
-    max-width: 500px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-.card h3 {
-    color: brown;
-    margin-top: 0;
-    font-size: 22px;
-}
-.card p {
-    color: #666;
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 0;
-}
+
+/* NAVIGASI */
 nav {
     background-color: brown;
     padding: 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 nav h2 {
@@ -71,62 +49,246 @@ nav a {
     color: white;
     text-decoration: none;
     font-weight: bold;
-}
-nav a:hover {
-    color: rgba(255, 68, 0, 0.881) !important;
-}
-nav a {
     padding: 8px 12px;
     border-radius: 6px;
+    transition: 0.3s ease;
 }
 
 nav a:hover {
-    background-color: white;
-    color: brown !important;
+    background-color: #fff8dc;
+    color: #5C3A21;
+    transform: translateY(-3px);
 }
+
+/* BAGIAN PEMBUKA */
+.hero {
+    background-color: #fffaf0;
+    padding: 50px 20px;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #8B5E3C;
+}
+
+.hero h1 {
+    color: brown;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* FILTER DAN PENCARIAN */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px;
+}
+
+#searchInput {
+    width: 80%;
+    max-width: 400px;
+    padding: 12px;
+    border: 2px solid #8B5E3C;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#categoryFilter {
+    padding: 12px;
+    border: 2px solid #8B5E3C;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+#searchInput:focus,
+#categoryFilter:focus {
+    border-color: #5C3A21;
+    box-shadow: 0 0 8px rgba(92, 58, 33, 0.5);
+    transition: 0.3s ease;
+}
+
+/* TOMBOL */
+#clearButton,
+#backToTop {
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#clearButton:hover,
+#backToTop:hover {
+    background-color: #5C3A21;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* HASIL PENCARIAN */
+#resultCount {
+    color: #8B5E3C;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+#noResults {
+    color: brown;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #fffaf0;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* KUMPULAN CARD */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* CARD KUCING */
+.card {
+    background-color: white;
+    border: 2px solid brown;
+    padding: 20px;
+    margin: 0;
+    border-radius: 12px;
+    width: auto;
+    box-sizing: border-box;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    border-color: #8B5E3C;
+}
+
+.card h3 {
+    color: brown;
+    margin-top: 15px;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* GAMBAR KUCING */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    background-color: white;
+    transition: transform 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card img:hover {
+    transform: scale(1.05);
+}
+
+/* BAGIAN TENTANG */
+#about {
+    background-color: #fffaf0;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid brown;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#about h2 {
+    color: brown;
+    font-size: 26px;
+}
+
+#about p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* TOMBOL KEMBALI KE ATAS */
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    margin: 0;
+    display: none;
+    z-index: 999;
+    border-radius: 50px;
+    padding: 14px 18px;
+}
+
+/* FOOTER */
 footer {
     background-color: brown;
     color: white;
-    padding: 15px;
+    padding: 25px 15px;
     margin-top: 40px;
     text-align: center;
+    border-top: 4px solid #8B5E3C;
 }
 
 footer p {
     margin: 5px;
     color: white;
+    font-size: 14px;
 }
+
+/* TAMPILAN HP */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .card {
-    transition: transform 0.3s, box-shadow 0.3s;
+    animation: muncul 0.6s ease;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-.card img {
-    transition: transform 0.3s;
-}
-
-.card:hover img {
-    transform: scale(1.03);
-}
-.card img.mainecoon-img {
-    object-fit: contain;
-    background-color: white;
-}
-#searchInput {
-    width: 80%;
-    max-width: 400px;
-    padding: 12px;
-    margin: 20px;
-    border: 2px solid brown;
-    border-radius: 8px;
-    font-size: 16px;
-    outline: none;
-}
 @media (max-width: 600px) {
-
     nav {
         flex-direction: column;
         gap: 10px;
@@ -137,8 +299,8 @@ footer p {
         flex-wrap: wrap;
     }
 
-    .card {
-        width: 85%;
+    .card-container {
+        grid-template-columns: 1fr;
         padding: 15px;
     }
 
@@ -147,7 +309,11 @@ footer p {
     }
 
     #searchInput {
-        width: 85%;
-        box-sizing: border-box;
+        width: 100%;
+    }
+
+    #about {
+        margin: 20px;
+        padding: 20px;
     }
 }

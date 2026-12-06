@@ -1,65 +1,255 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catpedia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- NAVIGASI -->
     <nav>
         <h2>Catpedia</h2>
+
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#cats">Cat Breeds</a></li>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#cats">Jenis Kucing</a></li>
+            <li><a href="#about">Tentang</a></li>
         </ul>
     </nav>
 
-    <h1 id="home">Welcome to Catpedia!</h1>
-    <p>Website Yang Mengenalkan Berbagai jenis kucing.</p>
+    <!-- BAGIAN PEMBUKA -->
+    <header class="hero">
 
-    <h2 id="cats">Popular Cat Breeds</h2>
+        <h1 id="home">Selamat Datang di Catpedia!</h1>
 
-    <input type="text" id="searchInput"
-        placeholder="Search cat breeds...">
+        <p>
+            Kenali berbagai jenis kucing, karakteristik,
+            dan keunikan mereka di sini.
+        </p>
 
-    <button id="clearButton">Clear Search</button>
-    <select id="categoryFilter">
-    <option value="all">All Cats</option>
-    <option value="persian">Persian</option>
-    <option value="maine coon">Maine Coon</option>
-    <option value="siamese">Siamese</option>
-</select>
+    </header>
 
+    <!-- DAFTAR KUCING -->
+    <h2 id="cats">Jenis-jenis Kucing</h2>
+
+    <!-- PENCARIAN DAN FILTER -->
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari jenis kucing..."
+        >
+
+        <button id="clearButton">
+            Hapus Pencarian
+        </button>
+
+        <select id="categoryFilter">
+
+            <option value="all">Semua Kucing</option>
+            <option value="persian">Persian</option>
+            <option value="maine coon">Maine Coon</option>
+            <option value="siamese">Siamese</option>
+            <option value="calico">Calico</option>
+            <option value="domestic">Domestic Cat</option>
+            <option value="tuxedo">Tuxedo</option>
+            <option value="british shorthair">British Shorthair</option>
+            <option value="spynhx">Sphynx</option>
+
+        </select>
+
+    </div>
+
+    <!-- HASIL PENCARIAN -->
     <p id="noResults" style="display: none;">
-        No cat breeds found!
+        Jenis kucing yang dicari tidak ditemukan!
     </p>
 
-    <div class="card" data-name="persian">
-        <h3>Persian Cat</h3>
-        <img src="images/persian.jpg" alt="Persian Cat">
-        <p>Kucing berbulu panjang dengan wajah cenderung datar.</p>
+    <p id="resultCount"></p>
+
+    <!-- KUMPULAN CARD KUCING -->
+    <div class="card-container">
+
+        <!-- PERSIAN -->
+        <div class="card" data-name="persian">
+            <a href="detail-persian.html" class="detail-button">
+    Lihat Detail
+</a>
+
+            <h3>Persian Cat</h3>
+
+            <img
+                src="images/Persian.jpg"
+                alt="Persian Cat"
+            >
+
+            <p>
+                Kucing berbulu panjang dengan wajah
+                cenderung datar.
+            </p>
+
+        </div>
+
+        <!-- MAINE COON -->
+        <div class="card" data-name="maine coon">
+
+            <h3>Maine Coon</h3>
+
+            <img
+                src="images/MaineCoon.jpg"
+                alt="Maine Coon"
+            >
+
+            <p>
+                Kucing berukuran besar dengan bulu tebal.
+            </p>
+
+        </div>
+
+        <!-- SIAMESE -->
+        <div class="card" data-name="siamese">
+
+            <h3>Siamese Cat</h3>
+
+            <img
+                src="images/Siamese.jpg"
+                alt="Siamese Cat"
+            >
+
+            <p>
+                Kucing dengan tubuh ramping dan mata biru.
+            </p>
+
+        </div>
+
+        <!-- CALICO -->
+        <div class="card" data-name="calico">
+
+            <h3>Calico Cat</h3>
+
+            <img
+                src="images/Calico.jpg"
+                alt="Calico Cat"
+            >
+
+            <p>
+                Memiliki kombinasi tiga warna bulu,
+                yaitu putih, hitam, dan oranye.
+                Polanya unik pada setiap kucing dan
+                mayoritas Calico berjenis kelamin betina.
+            </p>
+
+        </div>
+
+        <!-- DOMESTIC -->
+        <div class="card" data-name="domestic">
+
+            <h3>Domestic Cat</h3>
+
+            <img
+                src="images/Domestic.jpg"
+                alt="Domestic Cat"
+            >
+
+            <p>
+                Kucing yang hidup di lingkungan rumah
+                dan memiliki berbagai varian.
+            </p>
+
+        </div>
+
+        <!-- TUXEDO -->
+        <div class="card" data-name="tuxedo">
+
+            <h3>Tuxedo Cat</h3>
+
+            <img
+                src="images/Tuxedo.jpg"
+                alt="Tuxedo Cat"
+            >
+
+            <p>
+                Kucing dengan pola bulu hitam dan putih
+                yang mirip dengan jas tuxedo.
+            </p>
+
+        </div>
+
+        <!-- BRITISH SHORTHAIR -->
+        <div class="card" data-name="british shorthair">
+
+            <h3>British Shorthair</h3>
+
+            <img
+                src="images/BritishShorthair.jpg"
+                alt="British Shorthair"
+            >
+
+            <p>
+                Kucing dengan tubuh yang padat
+                dan bulu yang tebal.
+            </p>
+
+        </div>
+
+        <!-- SPHYNX -->
+        <div class="card" data-name="spynhx">
+
+            <h3>Sphynx Cat</h3>
+
+            <img
+                src="images/Spynhx.jpg"
+                alt="Sphynx Cat"
+            >
+
+            <p>
+                Kucing dengan tubuh ramping dan mata biru.
+            </p>
+
+        </div>
+
     </div>
 
-    <div class="card" data-name="maine coon">
-        <h3>Maine Coon</h3>
-        <img src="images/mainecoon.jpg" alt="Maine Coon" class="mainecoon-img">
-        <p>Kucing berukuran besar dengan bulu tebal.</p>
-    </div>
+    <!-- TENTANG CATPEDIA -->
+    <section id="about">
 
-    <div class="card" data-name="siamese">
-        <h3>Siamese Cat</h3>
-        <img src="images/Siamese.jpg" alt="Siamese Cat">
-        <p>Kucing dengan tubuh ramping dan mata biru.</p>
-    </div>
+        <h2>Tentang Catpedia</h2>
 
+        <p>
+            Catpedia adalah website sederhana yang
+            memperkenalkan berbagai jenis kucing,
+            karakteristik, dan keunikan penampilannya.
+        </p>
+
+    </section>
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <button id="backToTop">
+        Kembali ke Atas ↑
+    </button>
+
+    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 Catpedia. All Rights Reserved.</p>
-        <p>Made with love for cat lovers.</p>
+
+        <p>
+            &copy; 2026 Catpedia. Hak Cipta Dilindungi.
+        </p>
+
+        <p>
+            Dibuat dengan cinta untuk para pecinta kucing.
+        </p>
+
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
