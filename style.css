@@ -317,3 +317,220 @@ footer p {
         padding: 20px;
     }
 }
+
+/* CAT MASCOT */
+
+/* CAT MASCOT */
+.cat-Mascot {
+    position: fixed;
+    bottom: -20px;
+    left: -85px;
+    z-index: 999;
+    width: 150px;
+    transition: left 0.5s ease;
+}
+
+.cat-Mascot {
+    position: fixed;
+    bottom: -17px;
+    left: 0;
+    z-index: 999;
+    width: 100px;
+}
+
+/* KUCING TETAP DI TEMPAT */
+.cat-Mascot:hover {
+    left: 0;
+}
+
+
+/* TOMBOL MASKOT */
+#catMascotButton {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+
+
+/* BUBBLE CHAT MASKOT */
+.cat-bubble {
+    position: absolute;
+    bottom: 125px;
+    left: 15px;
+    z-index: 1001;
+
+    width: 210px;
+    padding: 28px 16px 16px;
+
+    background: #fffdf5;
+    color: #68452e;
+
+    border: 2px solid #d9a66b;
+    border-radius: 22px 22px 22px 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: left;
+
+    box-shadow: 0 6px 18px rgba(92, 58, 33, 0.18);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    transform-origin: bottom left;
+
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+}
+
+/* LABEL MEONG */
+.cat-bubble::before {
+    content: "🐾 MEONG!";
+    position: absolute;
+    top: -13px;
+    left: 13px;
+
+    background: #bd8050;
+    color: white;
+
+    padding: 4px 11px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* EKOR BUBBLE */
+.cat-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -11px;
+    left: 10px;
+
+    width: 18px;
+    height: 18px;
+
+    background: #fffdf5;
+    border-right: 2px solid #d9a66b;
+    border-bottom: 2px solid #d9a66b;
+
+    transform: rotate(45deg);
+}
+
+/* ANIMASI MUNCUL */
+.cat-bubble.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* MOOD MASKOT */
+.cat-bubble.happy {
+    background: #fff4c9;
+    border-color: #e8b84d;
+}
+
+.cat-bubble.annoyed {
+    background: #ffe4df;
+    border-color: #e58b7c;
+}
+.cat-Mascot {
+    width: 125px !important;
+}
+
+.cat-Mascot img {
+    width: 100% !important;
+    height: auto !important;
+}
+
+
+/* TOMBOL KASIH MAKAN */
+#feedCatButton {
+    position: absolute;
+    bottom: 45px;
+    right: -5px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e5c49e;
+    border-radius: 50%;
+    background: #fffaf0;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(92, 58, 33, 0.13);
+
+    transition: all 0.25s ease;
+    z-index: 1002;
+}
+
+#feedCatButton:hover {
+    background: #f5dfbd;
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 5px 12px rgba(92, 58, 33, 0.2);
+}
+
+#feedCatButton:active {
+    transform: scale(0.92);
+}
+#feedCatButton {
+    animation: fishSwim 2s ease-in-out infinite;
+}
+
+@keyframes fishSwim {
+    0%, 100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+    50% {
+        transform: rotate(8deg) translateY(-4px);
+    }
+}
+
+#feedCatButton:hover {
+    animation: fishJump 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes fishJump {
+    from {
+        transform: translateY(0) rotate(-10deg) scale(1.05);
+    }
+    to {
+        transform: translateY(-6px) rotate(10deg) scale(1.15);
+    }
+}
+
+.floating-fish {
+    position: fixed;
+    z-index: 998;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        left 0.7s ease-in-out,
+        top 0.7s ease-in-out,
+        transform 0.5s ease;
+
+    will-change: left, top, transform;
+}
+
+.floating-fish.caught {
+    transition:
+        left 0.7s ease-in-out,
+        top 0.7s ease-in-out,
+        transform 0.5s ease;
+
+    pointer-events: none;
+}
