@@ -19,7 +19,6 @@ function filterCats() {
 
     catCards.forEach(function(card) {
         const catName = card.dataset.name;
-
         const matchesSearch = catName.includes(searchValue);
         const matchesCategory =
             selectedCategory === "all" ||
@@ -189,132 +188,388 @@ feedCatButton.addEventListener("click", function() {
 
 
 // ==================================
-// IKAN RANDOM YANG BERENANG
+// DATA DETAIL KUCING
 // ==================================
 
-const MAX_FISH = 3;
-const fishEmojis = ["🐟", "🐠", "🐡"];
+const catDetails = {
+    "persian": {
+        origin: "Iran (Persia)",
+        personality: "Tenang, lembut, penyayang",
+        coat: "Panjang dan tebal",
+        size: "Sedang",
+        lifespan: "12–17 tahun",
+        care: "Tinggi",
+        activity: "Rendah",
+        fact: "Kucing Persian dikenal dengan wajah bulat dan hidung pesek yang menjadi ciri khasnya."
+    },
 
-function createRandomFish() {
+    "maine coon": {
+        origin: "Amerika Serikat",
+        personality: "Ramah, cerdas, aktif",
+        coat: "Panjang dan tebal",
+        size: "Besar",
+        lifespan: "12–15 tahun",
+        care: "Sedang",
+        activity: "Tinggi",
+        fact: "Maine Coon termasuk salah satu ras kucing domestik terbesar di dunia."
+    },
 
-    // Batasi jumlah ikan maksimal 3
-    if (document.querySelectorAll(".floating-fish").length >= MAX_FISH) {
-        return;
+    "siamese": {
+        origin: "Thailand",
+        personality: "Vokal, aktif, sosial",
+        coat: "Pendek dan halus",
+        size: "Sedang",
+        lifespan: "15–20 tahun",
+        care: "Rendah",
+        activity: "Tinggi",
+        fact: "Kucing Siamese terkenal dengan mata birunya dan pola warna gelap di bagian wajah, telinga, kaki, serta ekor."
+    },
+
+    "calico": {
+        origin: "Tidak spesifik",
+        personality: "Beragam, sering aktif",
+        coat: "Pendek atau sedang",
+        size: "Beragam",
+        lifespan: "12–16 tahun",
+        care: "Sedang",
+        activity: "Beragam",
+        fact: "Calico bukan ras khusus, melainkan pola warna bulu tiga warna. Kebanyakan kucing Calico berjenis kelamin betina."
+    },
+
+    "domestic": {
+        origin: "Beragam",
+        personality: "Beragam sesuai individu",
+        coat: "Pendek atau panjang",
+        size: "Beragam",
+        lifespan: "12–18 tahun",
+        care: "Beragam",
+        activity: "Beragam",
+        fact: "Domestic cat memiliki variasi bentuk tubuh, warna, dan karakter yang sangat beragam."
+    },
+
+    "tuxedo": {
+        origin: "Tidak spesifik",
+        personality: "Beragam sesuai individu",
+        coat: "Umumnya pendek",
+        size: "Beragam",
+        lifespan: "12–18 tahun",
+        care: "Sedang",
+        activity: "Beragam",
+        fact: "Tuxedo bukan ras khusus. Namanya berasal dari pola bulu hitam dan putih yang terlihat seperti memakai jas."
+    },
+
+    "british shorthair": {
+        origin: "Inggris",
+        personality: "Tenang, mandiri, ramah",
+        coat: "Pendek dan padat",
+        size: "Sedang hingga besar",
+        lifespan: "12–20 tahun",
+        care: "Sedang",
+        activity: "Sedang",
+        fact: "British Shorthair terkenal dengan pipi chubby, tubuh kokoh, dan wajahnya yang membulat."
+    },
+
+    "sphynx": {
+        origin: "Kanada",
+        personality: "Ramah, aktif, suka perhatian",
+        coat: "Hampir tidak berbulu",
+        size: "Sedang",
+        lifespan: "8–14 tahun",
+        care: "Tinggi",
+        activity: "Tinggi",
+        fact: "Walaupun terlihat tidak berbulu, kulit Sphynx sebenarnya memiliki lapisan bulu sangat halus seperti beludru."
     }
+};
 
-    const fish = document.createElement("span");
 
-    fish.textContent =
-        fishEmojis[Math.floor(Math.random() * fishEmojis.length)];
+// ==================================
+// FITUR CAT DETAIL POPUP
+// ==================================
 
-    fish.classList.add("floating-fish");
+const catModal = document.getElementById("catModal");
+const closeModal = document.getElementById("closeModal");
 
-    let x = Math.random() * (window.innerWidth - 60);
-    let y = 100 + Math.random() * Math.max(50, window.innerHeight - 250);
+const modalImage = document.getElementById("modalImage");
+const modalName = document.getElementById("modalName");
+const modalDescription = document.getElementById("modalDescription");
 
-    fish.style.left = x + "px";
-    fish.style.top = y + "px";
+const modalOrigin = document.getElementById("modalOrigin");
+const modalPersonality = document.getElementById("modalPersonality");
+const modalCoat = document.getElementById("modalCoat");
+const modalSize = document.getElementById("modalSize");
+const modalLifespan = document.getElementById("modalLifespan");
+const modalCare = document.getElementById("modalCare");
+const modalActivity = document.getElementById("modalActivity");
+const modalFact = document.getElementById("modalFact");
 
-    document.body.appendChild(fish);
 
-    let swimming = true;
-    let swimTimer;
+// Membuka popup saat kartu diklik
+catCards.forEach(function(card) {
+    card.addEventListener("click", function(event) {
+        event.preventDefault();
 
-    // Ikan berenang ke posisi random berikutnya
-    function swim() {
-        if (!swimming) return;
+        const catName = card.dataset.name;
+        const details = catDetails[catName];
 
-        const newX = Math.random() * (window.innerWidth - 60);
-        const newY = 100 + Math.random() *
-            Math.max(50, window.innerHeight - 250);
+        if (!details) return;
 
-        // Menghadap arah gerakan
-        fish.style.transform =
-            newX > x ? "scaleX(1)" : "scaleX(-1)";
+        const image = card.querySelector(".card-image img");
+        const name = card.querySelector("h3").textContent;
+        const description = card.querySelector(".card-content p").textContent;
 
-        x = newX;
-        y = newY;
+        modalImage.src = image.src;
+        modalImage.alt = name;
+        modalName.textContent = name;
+        modalDescription.textContent = description;
 
-        fish.style.left = x + "px";
-        fish.style.top = y + "px";
+        modalOrigin.textContent = details.origin;
+        modalPersonality.textContent = details.personality;
+        modalCoat.textContent = details.coat;
+        modalSize.textContent = details.size;
+        modalLifespan.textContent = details.lifespan;
+        modalCare.textContent = details.care;
+        modalActivity.textContent = details.activity;
+        modalFact.textContent = details.fact;
 
-        swimTimer = setTimeout(swim, 1600 + Math.random() * 1800);
+        catModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+
+// Fungsi menutup popup
+function closeCatModal() {
+    catModal.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+closeModal.addEventListener("click", closeCatModal);
+
+
+// Klik area luar popup untuk menutup
+catModal.addEventListener("click", function(event) {
+    if (event.target === catModal) {
+        closeCatModal();
     }
+});
 
-    // Mulai berenang
-    swimTimer = setTimeout(swim, 700);
 
-    // Klik ikan untuk memberi makan kucing
-    fish.addEventListener("click", function() {
+// Tutup popup dengan tombol Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && catModal.classList.contains("active")) {
+        closeCatModal();
+    }
+});
 
-        if (!swimming) return;
 
-        swimming = false;
-        clearTimeout(swimTimer);
+// ==================================
+// SCROLL REVEAL ANIMATION
+// ==================================
 
-        fish.classList.add("caught");
+const revealElements = document.querySelectorAll(
+    ".section-heading, .search-panel, .card, .about-visual, .about-content"
+);
 
-        const cat = document.querySelector(".cat-Mascot");
-        const catPosition = cat.getBoundingClientRect();
+revealElements.forEach(function(element) {
+    element.classList.add("reveal");
+});
 
-        const startX = parseFloat(fish.style.left);
-        const startY = parseFloat(fish.style.top);
-
-        const targetX = catPosition.left + 45;
-        const targetY = catPosition.top + 30;
-
-        // Jalur ikan mendekati kucing secara bertahap
-        const destinations = [
-            {
-                x: startX + (targetX - startX) * 0.35,
-                y: startY + (targetY - startY) * 0.35 - 50
-            },
-            {
-                x: startX + (targetX - startX) * 0.70,
-                y: startY + (targetY - startY) * 0.70 + 20
-            },
-            {
-                x: targetX,
-                y: targetY
-            }
-        ];
-
-        let step = 0;
-
-        function approachCat() {
-            if (step >= destinations.length) {
-
-                setTimeout(function() {
-                    fish.remove();
-                    feedCatButton.click();
-                }, 250);
-
-                return;
-            }
-
-            const destination = destinations[step];
-
-            fish.style.transform =
-                destination.x > parseFloat(fish.style.left)
-                    ? "scaleX(1)"
-                    : "scaleX(-1)";
-
-            fish.style.left = destination.x + "px";
-            fish.style.top = destination.y + "px";
-
-            step++;
-
-            setTimeout(approachCat, 750);
+const revealObserver = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show-reveal");
+            observer.unobserve(entry.target);
         }
+    });
+}, {
+    threshold: 0.12
+});
 
-        approachCat();
+revealElements.forEach(function(element) {
+    revealObserver.observe(element);
+});
+
+
+// ==================================
+// NAVBAR ACTIVE SECTION
+// ==================================
+
+const sections = document.querySelectorAll("#home, #cats, #compare, #about");
+const navLinks = document.querySelectorAll("nav ul a");
+
+function updateActiveNav() {
+    let currentSection = "";
+
+    sections.forEach(function(section) {
+        const sectionTop = section.offsetTop - 150;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionBottom
+        ) {
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(function(link) {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+            link.classList.add("active");
+        }
     });
 }
 
-// Munculkan ikan pertama
-createRandomFish();
+window.addEventListener("scroll", updateActiveNav);
+updateActiveNav();
 
-// Cek setiap 4 detik, ikan baru muncul jika slot masih tersedia
-setInterval(function() {
-    createRandomFish();
-}, 4000);
+
+// ==================================
+// CAT COMPARISON
+// ==================================
+
+const catSelect1 = document.getElementById("catSelect1");
+const catSelect2 = document.getElementById("catSelect2");
+const comparisonResult = document.getElementById("comparisonResult");
+
+
+function getCatComparisonData(catName) {
+    const card = document.querySelector(
+        `.card[data-name="${catName}"]`
+    );
+
+    const details = catDetails[catName];
+
+    if (!card || !details) return null;
+
+    return {
+        name: card.querySelector("h3").textContent,
+        image: card.querySelector(".card-image img").src,
+        description: card.querySelector(".card-content p").textContent,
+        origin: details.origin,
+        personality: details.personality,
+        coat: details.coat,
+        size: details.size,
+        lifespan: details.lifespan,
+        care: details.care,
+        activity: details.activity,
+        fact: details.fact
+    };
+}
+
+
+// Membuat kartu perbandingan
+function createComparisonCard(cat) {
+    return `
+        <div class="comparison-card">
+            <img src="${cat.image}" alt="${cat.name}">
+
+            <div class="comparison-card-content">
+                <h3>${cat.name}</h3>
+
+                <div class="comparison-fact">
+                    <span>Asal</span>
+                    <strong>${cat.origin}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Karakter</span>
+                    <strong>${cat.personality}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Jenis Bulu</span>
+                    <strong>${cat.coat}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Ukuran Tubuh</span>
+                    <strong>${cat.size}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Rentang Usia Hidup</span>
+                    <strong>${cat.lifespan}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Tingkat Perawatan</span>
+                    <strong>${cat.care}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Tingkat Aktivitas</span>
+                    <strong>${cat.activity}</strong>
+                </div>
+
+                <div class="comparison-fact">
+                    <span>Fakta Menarik</span>
+                    <strong>${cat.fact}</strong>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+
+// Membandingkan dua kucing
+function compareCats() {
+    const firstCat = catSelect1.value;
+    const secondCat = catSelect2.value;
+
+    if (firstCat === secondCat) {
+        comparisonResult.innerHTML = `
+            <p>Pilih dua jenis kucing yang berbeda untuk membandingkan.</p>
+        `;
+        return;
+    }
+
+    const cat1 = getCatComparisonData(firstCat);
+    const cat2 = getCatComparisonData(secondCat);
+
+    if (!cat1 || !cat2) return;
+
+    const differences = [
+        { label: "Asal", first: cat1.origin, second: cat2.origin },
+        { label: "Karakter", first: cat1.personality, second: cat2.personality },
+        { label: "Jenis Bulu", first: cat1.coat, second: cat2.coat },
+        { label: "Ukuran Tubuh", first: cat1.size, second: cat2.size },
+        { label: "Usia Hidup", first: cat1.lifespan, second: cat2.lifespan },
+        { label: "Perawatan", first: cat1.care, second: cat2.care },
+        { label: "Aktivitas", first: cat1.activity, second: cat2.activity }
+    ];
+
+    const comparisonRows = differences.map(function(item) {
+        const isSame = item.first === item.second;
+
+        return `
+            <div class="comparison-row">
+                <span class="comparison-label">${item.label}</span>
+                <strong>${item.first}</strong>
+                <span class="comparison-status ${isSame ? "same" : "different"}">
+                    ${isSame ? "Sama" : "Berbeda"}
+                </span>
+                <strong>${item.second}</strong>
+            </div>
+        `;
+    }).join("");
+
+    comparisonResult.innerHTML = `
+        <div class="comparison-cards">
+            ${createComparisonCard(cat1)}
+            ${createComparisonCard(cat2)}
+        </div>
+
+        <div class="comparison-summary">
+            <h3>Apa yang membedakan mereka?</h3>
+            <p>Berikut perbandingan karakteristik kedua jenis kucing.</p>
+            ${comparisonRows}
+        </div>
+    `;
+}
+
+catSelect1.addEventListener("change", compareCats);
+catSelect2.addEventListener("change", compareCats);
+
+compareCats();
