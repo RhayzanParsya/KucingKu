@@ -2295,3 +2295,1039 @@ footer p {
     margin-top: 15px;
     padding: 15px;
 }
+
+/* ==================================
+   CAT FOOD PLAYGROUND
+================================== */
+
+.food-playground {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    padding: 40px 5%;
+    pointer-events: none;
+}
+
+.food-item {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.25s ease, filter 0.25s ease;
+    animation: foodFloat 3s ease-in-out infinite;
+}
+
+.food-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 5px 5px rgba(70, 45, 25, 0.15));
+}
+
+.food-item:hover {
+    transform: scale(1.15) rotate(5deg);
+    z-index: 5;
+}
+
+.food-item:active {
+    cursor: grabbing;
+    animation: none;
+    z-index: 10;
+}
+
+.food-item.dragging {
+    animation: none;
+    z-index: 150;
+    transform: scale(1.2);
+    filter: drop-shadow(0 10px 12px rgba(70, 45, 25, 0.2));
+}
+
+@keyframes foodFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+
+/* ==================================
+   FOOD DETAIL MODAL
+================================== */
+
+.food-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 25, 18, 0.55);
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.food-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.food-modal {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    background: #fffaf2;
+    border: 1px solid rgba(120, 83, 55, 0.15);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(30, 20, 10, 0.25);
+
+    transform: translateY(20px) scale(0.96);
+    transition: 0.3s ease;
+}
+
+.food-modal-overlay.active .food-modal {
+    transform: translateY(0) scale(1);
+}
+
+.food-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f0e5d6;
+    color: #65452f;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.food-modal-close:hover {
+    background: #e2cbb1;
+    transform: rotate(90deg);
+}
+
+.food-modal-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5eadb;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.food-modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.food-modal-info .eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #a47750;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.food-modal-info h2 {
+    margin: 0 0 12px;
+    color: #4d3425;
+    font-size: 26px;
+}
+
+#foodModalStatus {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #e8f0df;
+    color: #557044;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.food-modal-info > p {
+    color: #755f4d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.food-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.food-facts > div {
+    padding: 12px;
+    background: #f5eadb;
+    border-radius: 12px;
+}
+
+.food-facts span {
+    display: block;
+    margin-bottom: 6px;
+    color: #98795f;
+    font-size: 11px;
+}
+
+.food-facts strong {
+    color: #5c4030;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==================================
+   MASCOT REACTION
+================================== */
+
+.cat-Mascot.drag-over {
+    transform: scale(1.08);
+    transition: transform 0.2s ease;
+}
+
+.cat-Mascot.react-happy {
+    animation: mascotHappy 0.5s ease;
+}
+
+.cat-Mascot.react-warning {
+    animation: mascotWarning 0.5s ease;
+}
+
+@keyframes mascotHappy {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(-8deg) scale(1.08);
+    }
+
+    75% {
+        transform: rotate(8deg) scale(1.08);
+    }
+}
+
+@keyframes mascotWarning {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    50% {
+        transform: translateX(7px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 768px) {
+    .food-item {
+        width: 60px;
+        height: 60px;
+    }
+
+    .food-modal {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        gap: 15px;
+        padding: 25px;
+    }
+
+    .food-modal-image {
+        width: 130px;
+        margin: 0 auto;
+    }
+
+    .food-modal-info h2 {
+        font-size: 22px;
+    }
+
+    .food-facts {
+        gap: 8px;
+    }
+}
+.food-playground {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 600px;
+    overflow: visible;
+}
+
+.food-item {
+    position: absolute;
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================
+   CAT FOOD PLAYGROUND
+========================================== */
+
+.food-playground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.food-item {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.food-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.food-item:hover {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.food-item.dragging {
+    cursor: grabbing;
+    transform: scale(1.15);
+    z-index: 20;
+}
+
+/* FOOD MODAL */
+
+.food-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(35, 25, 18, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.food-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.food-modal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: min(750px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: #fffaf2;
+    border-radius: 24px;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.food-modal-overlay.active .food-modal {
+    transform: translateY(0);
+}
+
+.food-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #73533d;
+}
+
+.food-modal-image {
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+}
+
+.food-modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.food-modal-info {
+    flex: 1;
+}
+
+.food-modal-info h2 {
+    margin: 8px 0;
+    color: #5c4030;
+}
+
+.food-modal-info p {
+    line-height: 1.7;
+    color: #75675c;
+}
+
+#foodModalStatus {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.food-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.food-facts div {
+    padding: 12px;
+    background: #f5eddf;
+    border-radius: 12px;
+}
+
+.food-facts span {
+    display: block;
+    font-size: 11px;
+    color: #927b67;
+    margin-bottom: 5px;
+}
+
+.food-facts strong {
+    font-size: 13px;
+    color: #5c4030;
+}
+
+/* MASCOT REACTIONS */
+
+.cat-Mascot.drag-over {
+    transform: scale(1.08);
+}
+
+.cat-Mascot.react-happy {
+    animation: mascotHappy 0.45s ease 3;
+}
+
+.cat-Mascot.react-warning {
+    animation: mascotWarning 0.3s ease 3;
+}
+
+@keyframes mascotHappy {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes mascotWarning {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .food-item {
+        width: 65px;
+        height: 65px;
+    }
+
+    .food-modal {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+
+    .food-modal-image {
+        flex-basis: auto;
+        width: 120px;
+        height: 120px;
+    }
+
+    .food-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   CATPEDIA - MOBILE RESPONSIVE FINAL FIX
+========================================== */
+
+@media (max-width: 650px) {
+
+    /* GLOBAL */
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+        min-height: 65px;
+        padding: 12px 5%;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 21px;
+        gap: 7px;
+    }
+
+    .brand-icon {
+        font-size: 21px;
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: space-between;
+        gap: 0;
+        padding: 8px 2px 2px;
+    }
+
+    nav ul a {
+        font-size: 11px;
+    }
+
+    .nav-cta {
+        padding: 9px 12px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .nav-cta span {
+        margin-left: 3px;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 55px 6% 65px;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 11vw, 49px);
+        letter-spacing: -1.5px;
+        line-height: 1.12;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 13px 16px;
+        font-size: 11px;
+    }
+
+    .hero-note {
+        margin-top: 25px;
+        font-size: 11px;
+    }
+
+    .hero-visual {
+        width: 90%;
+        max-width: 310px;
+    }
+
+    .hero-image-frame {
+        height: 280px;
+        padding: 10px;
+    }
+
+    .hero-tag {
+        left: -12px;
+        bottom: 12px;
+        padding: 11px 14px;
+        font-size: 10px;
+    }
+
+    .decoration-one {
+        top: -25px;
+        right: 5px;
+        font-size: 38px;
+    }
+
+    .decoration-two {
+        right: -18px;
+        font-size: 27px;
+    }
+
+    /* SECTION HEADING */
+    .cats-section,
+    .comparison-section {
+        padding: 65px 6%;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+        line-height: 1.15;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .section-heading::after {
+        margin: 15px 0 0;
+    }
+
+    /* SEARCH */
+    .search-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .search-box {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        padding: 0 10px;
+    }
+
+    .search-box input {
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    #categoryFilter {
+        width: 100%;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    #clearButton {
+        padding: 0 13px;
+        font-size: 11px;
+    }
+
+    /* CAT CARDS */
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        border-radius: 13px;
+    }
+
+    .card-image {
+        height: 145px;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .card-category {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+        margin: 8px 0 6px;
+    }
+
+    .card p {
+        font-size: 11px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .detail-button,
+    .card-label {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .card-number {
+        top: 8px;
+        left: 8px;
+        padding: 5px 8px;
+        font-size: 9px;
+    }
+
+    /* COMPARISON */
+    .comparison-selectors {
+        grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+        gap: 7px;
+        margin-bottom: 25px;
+    }
+
+    .compare-select {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .compare-select label {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .compare-select select {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 5px;
+        font-size: 11px;
+    }
+
+    .compare-vs {
+        width: 32px;
+        height: 32px;
+        font-size: 10px;
+    }
+
+    .comparison-result {
+        padding: 15px 12px;
+        border-radius: 15px;
+    }
+
+    .comparison-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .comparison-card img {
+        height: 190px;
+    }
+
+    .comparison-card-content {
+        padding: 15px;
+    }
+
+    .comparison-card-content h3 {
+        font-size: 17px;
+    }
+
+    .comparison-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        padding: 13px 0;
+    }
+
+    .comparison-label {
+        grid-column: 1 / -1;
+        font-size: 11px;
+    }
+
+    .comparison-row strong {
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .comparison-status {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .comparison-summary h3 {
+        font-size: 19px;
+    }
+
+    .comparison-summary > p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* ABOUT */
+    .about-section {
+        grid-template-columns: 1fr;
+        margin: 0 4%;
+        padding: 35px 20px;
+        gap: 30px;
+        border-radius: 20px;
+    }
+
+    .about-visual {
+        min-height: 250px;
+    }
+
+    .about-icon {
+        width: 135px;
+        height: 135px;
+        font-size: 70px;
+    }
+
+    .about-content h2 {
+        font-size: 34px;
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* FOOTER */
+    .site-footer {
+        padding: 40px 22px 20px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+    .footer-about p,
+    .footer-message p {
+        font-size: 12px;
+    }
+
+    .footer-navigation a {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    /* CAT DETAIL MODAL */
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 420px;
+        max-height: 88vh;
+        grid-template-columns: 1fr;
+        border-radius: 17px;
+    }
+
+    .modal-image {
+        min-height: 180px;
+        height: 180px;
+    }
+
+    .modal-image img {
+        max-height: 180px;
+    }
+
+    .modal-info {
+        padding: 20px;
+    }
+
+    .modal-info h2 {
+        font-size: 23px;
+    }
+
+    /* FOOD PLAYGROUND */
+    .food-item {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* FOOD MODAL */
+    .food-modal {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        max-width: 390px;
+        max-height: 85vh;
+        padding: 25px 18px;
+        border-radius: 18px;
+    }
+
+    .food-modal-image {
+        flex: 0 0 auto;
+        width: 105px;
+        height: 105px;
+        margin: 0 auto;
+    }
+
+    .food-modal-info h2 {
+        font-size: 21px;
+    }
+
+    .food-modal-info > p {
+        font-size: 12px;
+    }
+
+    .food-facts {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .food-facts > div {
+        padding: 10px;
+    }
+
+    .food-facts span {
+        font-size: 10px;
+    }
+
+    .food-facts strong {
+        font-size: 11px;
+    }
+
+    /* MASCOT */
+    .cat-Mascot {
+        width: 85px;
+        bottom: -12px;
+    }
+
+    .cat-bubble {
+        width: 175px;
+        bottom: 95px;
+        left: 10px;
+        padding: 23px 13px 13px;
+        font-size: 12px;
+    }
+
+    #feedCatButton {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        right: -3px;
+    }
+
+    /* BACK TO TOP */
+    #backToTop {
+        right: 12px;
+        bottom: 12px;
+        width: 39px;
+        height: 39px;
+        font-size: 18px;
+    }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 19px;
+    }
+
+    nav ul a {
+        font-size: 10px;
+    }
+
+    .nav-cta {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .card-image {
+        height: 125px;
+    }
+
+    .card-content {
+        padding: 10px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+
+    .food-item {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* TOUCHSCREEN: DISABLE HOVER LIFT */
+@media (hover: none) {
+    .card:hover,
+    .hero-image-frame:hover,
+    .hero-tag:hover {
+        transform: none;
+    }
+
+    .card:hover .card-image img {
+        transform: none;
+    }
+}

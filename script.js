@@ -151,6 +151,7 @@ feedCatButton.addEventListener("click", function() {
         catBubble.classList.add("show");
 
         clearTimeout(bubbleTimer);
+
         bubbleTimer = setTimeout(function() {
             catBubble.classList.remove("show");
         }, 4000);
@@ -302,8 +303,6 @@ const modalCare = document.getElementById("modalCare");
 const modalActivity = document.getElementById("modalActivity");
 const modalFact = document.getElementById("modalFact");
 
-
-// Membuka popup saat kartu diklik
 catCards.forEach(function(card) {
     card.addEventListener("click", function(event) {
         event.preventDefault();
@@ -336,8 +335,6 @@ catCards.forEach(function(card) {
     });
 });
 
-
-// Fungsi menutup popup
 function closeCatModal() {
     catModal.classList.remove("active");
     document.body.style.overflow = "";
@@ -345,16 +342,12 @@ function closeCatModal() {
 
 closeModal.addEventListener("click", closeCatModal);
 
-
-// Klik area luar popup untuk menutup
 catModal.addEventListener("click", function(event) {
     if (event.target === catModal) {
         closeCatModal();
     }
 });
 
-
-// Tutup popup dengan tombol Escape
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape" && catModal.classList.contains("active")) {
         closeCatModal();
@@ -433,7 +426,6 @@ const catSelect1 = document.getElementById("catSelect1");
 const catSelect2 = document.getElementById("catSelect2");
 const comparisonResult = document.getElementById("comparisonResult");
 
-
 function getCatComparisonData(catName) {
     const card = document.querySelector(
         `.card[data-name="${catName}"]`
@@ -458,8 +450,6 @@ function getCatComparisonData(catName) {
     };
 }
 
-
-// Membuat kartu perbandingan
 function createComparisonCard(cat) {
     return `
         <div class="comparison-card">
@@ -512,8 +502,6 @@ function createComparisonCard(cat) {
     `;
 }
 
-
-// Membandingkan dua kucing
 function compareCats() {
     const firstCat = catSelect1.value;
     const secondCat = catSelect2.value;
@@ -573,3 +561,505 @@ catSelect1.addEventListener("change", compareCats);
 catSelect2.addEventListener("change", compareCats);
 
 compareCats();
+
+
+// ==================================
+// CAT FOOD PLAYGROUND
+// ==================================
+
+(() => {
+
+    const playground = document.getElementById("foodPlayground");
+    const foodItems = document.querySelectorAll(".food-item");
+
+    const foodModal = document.getElementById("foodModal");
+    const closeFoodModal = document.getElementById("closeFoodModal");
+
+    const mascot = document.querySelector(".cat-Mascot");
+    const bubble = document.getElementById("catBubble");
+
+    if (!playground || !foodModal || !mascot || !bubble) return;
+
+    const foodData = {
+
+        salmon: {
+            name: "Ikan Salmon",
+            status: "Aman jika dimasak dengan benar",
+            description: "Salmon mengandung protein dan omega-3. Berikan sesekali sebagai makanan tambahan.",
+            preference: "Umumnya disukai",
+            positive: "Protein dan omega-3",
+            negative: "Mentah atau berbumbu berisiko",
+            serving: "Matang, tanpa tulang dan bumbu",
+            safe: true,
+            reaction: "Miawww! Enak banget! Makasih ya! 🐟"
+        },
+
+        chicken: {
+            name: "Daging Ayam",
+            status: "Aman jika dimasak dengan benar",
+            description: "Ayam merupakan sumber protein yang baik. Pastikan matang sempurna dan tanpa bumbu.",
+            preference: "Umumnya disukai",
+            positive: "Sumber protein",
+            negative: "Tulang dan bumbu berbahaya",
+            serving: "Rebus matang, tanpa tulang dan bumbu",
+            safe: true,
+            reaction: "MEONG! Ayam kesukaanku! 🍗"
+        },
+
+        tuna: {
+            name: "Ikan Tuna",
+            status: "Boleh sesekali",
+            description: "Tuna biasanya disukai kucing, tetapi jangan dijadikan makanan utama karena risiko merkuri dan ketidakseimbangan nutrisi.",
+            preference: "Banyak kucing menyukainya",
+            positive: "Protein",
+            negative: "Risiko merkuri jika berlebihan",
+            serving: "Matang, tanpa garam dan bumbu",
+            safe: true,
+            reaction: "Wahhh tuna! Aku suka! Jangan kebanyakan ya! 🐟"
+        },
+
+        egg: {
+            name: "Telur",
+            status: "Aman jika matang",
+            description: "Telur mengandung protein. Hindari telur mentah karena berisiko membawa bakteri.",
+            preference: "Tergantung kucing",
+            positive: "Protein dan nutrisi",
+            negative: "Mentah berisiko membawa bakteri",
+            serving: "Matang sempurna, tanpa bumbu",
+            safe: true,
+            reaction: "Miaw! Telur juga enak! 🥚"
+        },
+
+        milk: {
+            name: "Susu Sapi",
+            status: "Tidak disarankan",
+            description: "Banyak kucing dewasa sulit mencerna laktosa dalam susu sapi sehingga dapat mengalami gangguan pencernaan.",
+            preference: "Sebagian kucing menyukainya",
+            positive: "Tidak diperlukan",
+            negative: "Dapat menyebabkan diare dan sakit perut",
+            serving: "Sebaiknya berikan air putih",
+            safe: false,
+            reaction: "Eits! Aku nggak butuh susu sapi. Bisa bikin perutku sakit! 🥛"
+        },
+
+        chocolate: {
+            name: "Cokelat",
+            status: "BERBAHAYA",
+            description: "Cokelat mengandung theobromine dan kafein yang beracun bagi kucing. Jangan pernah memberikannya.",
+            preference: "Jangan diberikan",
+            positive: "Tidak ada manfaat",
+            negative: "Dapat menyebabkan keracunan serius",
+            serving: "JANGAN DIBERIKAN",
+            safe: false,
+            reaction: "MEONG! JANGAN! Cokelat beracun buat aku! 🚫"
+        },
+
+        strawberry: {
+            name: "Stroberi",
+            status: "Tidak beracun, tetapi tidak diperlukan",
+            description: "Stroberi bukan makanan beracun bagi kucing, tetapi tidak dibutuhkan dalam makanan utama mereka.",
+            preference: "Tidak semua kucing tertarik",
+            positive: "Mengandung serat dan air",
+            negative: "Terlalu banyak dapat mengganggu pencernaan",
+            serving: "Sedikit saja, dicuci dan tanpa daun",
+            safe: true,
+            reaction: "Wah, buah? Boleh sedikit aja ya! 🍓"
+        },
+
+        onion: {
+            name: "Bawang",
+            status: "BERACUN",
+            description: "Bawang dapat merusak sel darah merah kucing dan menyebabkan anemia. Semua bentuk bawang berbahaya.",
+            preference: "Jangan diberikan",
+            positive: "Tidak ada manfaat",
+            negative: "Dapat menyebabkan anemia dan keracunan",
+            serving: "JANGAN DIBERIKAN",
+            safe: false,
+            reaction: "MEONG! Jauhkan bawang dariku! Itu beracun! 🚫"
+        }
+
+    };
+
+
+    // ==================================
+    // POSISI MAKANAN RESPONSIVE
+    // ==================================
+
+    function randomizeFoodPositions() {
+
+        const isMobile = window.innerWidth <= 768;
+
+        const pageWidth = document.documentElement.clientWidth;
+
+        const pageHeight = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+        );
+
+        const itemSize = isMobile ? 32 : 85;
+        const margin = isMobile ? 3 : 12;
+
+        playground.style.height = pageHeight + "px";
+
+        const shuffledItems = Array.from(foodItems);
+
+        // Acak urutan makanan.
+        for (let i = shuffledItems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffledItems[i], shuffledItems[j]] =
+                [shuffledItems[j], shuffledItems[i]];
+        }
+
+        const totalItems = shuffledItems.length;
+
+        shuffledItems.forEach(function(item, index) {
+
+            const sectionHeight = pageHeight / totalItems;
+
+            const sectionStart = index * sectionHeight;
+            const sectionEnd = (index + 1) * sectionHeight;
+
+            const availableHeight = Math.max(
+                0,
+                sectionEnd - sectionStart - itemSize
+            );
+
+            let top = sectionStart +
+                Math.random() * availableHeight;
+
+            top = Math.max(110, top);
+
+            let left;
+
+            if (isMobile) {
+
+                // HP: hanya di sisi kiri dan kanan.
+                const side = index % 2 === 0 ? "left" : "right";
+
+                if (side === "left") {
+                    left = margin;
+                } else {
+                    left = pageWidth - itemSize - margin;
+                }
+
+            } else {
+
+                // Desktop: posisi acak seperti desain awal.
+                const edgeWidth = Math.min(140, pageWidth * 0.16);
+
+                const side = index % 2 === 0 ? "left" : "right";
+
+                if (side === "left") {
+                    left = margin +
+                        Math.random() * Math.max(0, edgeWidth - itemSize);
+                } else {
+                    left = pageWidth - itemSize - margin -
+                        Math.random() * Math.max(0, edgeWidth - itemSize);
+                }
+
+            }
+
+            left = Math.max(
+                margin,
+                Math.min(left, pageWidth - itemSize - margin)
+            );
+
+            item.style.width = itemSize + "px";
+            item.style.height = itemSize + "px";
+            item.style.left = left + "px";
+            item.style.top = top + "px";
+
+        });
+
+    }
+
+
+    // ==================================
+    // POPUP DETAIL MAKANAN
+    // ==================================
+
+    function openFoodModal(foodKey) {
+
+        const food = foodData[foodKey];
+
+        if (!food) return;
+
+        const item = document.querySelector(
+            `.food-item[data-food="${foodKey}"]`
+        );
+
+        if (!item) return;
+
+        document.getElementById("foodModalImage").src =
+            item.querySelector("img").src;
+
+        document.getElementById("foodModalImage").alt = food.name;
+
+        document.getElementById("foodModalName").textContent = food.name;
+
+        const status = document.getElementById("foodModalStatus");
+
+        status.textContent = food.status;
+
+        status.style.background = food.safe ? "#e8f0df" : "#f8dfd9";
+        status.style.color = food.safe ? "#557044" : "#a13e32";
+
+        document.getElementById("foodModalDescription").textContent =
+            food.description;
+
+        document.getElementById("foodPreference").textContent =
+            food.preference;
+
+        document.getElementById("foodPositive").textContent =
+            food.positive;
+
+        document.getElementById("foodNegative").textContent =
+            food.negative;
+
+        document.getElementById("foodServing").textContent =
+            food.serving;
+
+        foodModal.classList.add("active");
+
+    }
+
+
+    foodItems.forEach(item => {
+
+        item.addEventListener("click", () => {
+
+            if (item.dataset.wasDragged === "true") {
+                item.dataset.wasDragged = "false";
+                return;
+            }
+
+            openFoodModal(item.dataset.food);
+
+        });
+
+    });
+
+
+    function closeFoodPopup() {
+        foodModal.classList.remove("active");
+    }
+
+    closeFoodModal.addEventListener("click", closeFoodPopup);
+
+    foodModal.addEventListener("click", event => {
+        if (event.target === foodModal) {
+            closeFoodPopup();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeFoodPopup();
+        }
+    });
+
+
+    // ==================================
+    // DRAG AND DROP KE MASCOT
+    // ==================================
+
+    let activeFood = null;
+
+    let startX = 0;
+    let startY = 0;
+
+    let originalLeft = 0;
+    let originalTop = 0;
+
+    let isDragging = false;
+
+    let reactionTimer;
+
+
+    function resetFood(item) {
+
+        item.style.left = originalLeft + "px";
+        item.style.top = originalTop + "px";
+
+        item.classList.remove("dragging");
+
+    }
+
+
+    function showMascotReaction(food) {
+
+        clearTimeout(reactionTimer);
+
+        mascot.classList.remove(
+            "drag-over",
+            "react-happy",
+            "react-warning"
+        );
+
+        void mascot.offsetWidth;
+
+        mascot.classList.add(
+            food.safe ? "react-happy" : "react-warning"
+        );
+
+        bubble.textContent = food.reaction;
+        bubble.classList.add("show");
+
+        reactionTimer = setTimeout(() => {
+
+            mascot.classList.remove(
+                "react-happy",
+                "react-warning",
+                "drag-over"
+            );
+
+            bubble.classList.remove("show");
+
+        }, 3500);
+
+    }
+
+
+    foodItems.forEach(item => {
+
+        // Mulai drag.
+        item.addEventListener("pointerdown", event => {
+
+            if (event.button !== 0 && event.pointerType === "mouse") {
+                return;
+            }
+
+            foodModal.classList.remove("active");
+
+            activeFood = item;
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            originalLeft = item.offsetLeft;
+            originalTop = item.offsetTop;
+
+            isDragging = false;
+
+            item.dataset.wasDragged = "false";
+
+            item.setPointerCapture(event.pointerId);
+
+        });
+
+
+        // Gerakan drag.
+        item.addEventListener("pointermove", event => {
+
+            if (activeFood !== item) return;
+
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                isDragging = true;
+            }
+
+            if (!isDragging) return;
+
+            item.dataset.wasDragged = "true";
+
+            item.classList.add("dragging");
+
+            item.style.left = originalLeft + dx + "px";
+            item.style.top = originalTop + dy + "px";
+
+            const foodRect = item.getBoundingClientRect();
+            const mascotRect = mascot.getBoundingClientRect();
+
+            const isOverMascot =
+                foodRect.right > mascotRect.left &&
+                foodRect.left < mascotRect.right &&
+                foodRect.bottom > mascotRect.top &&
+                foodRect.top < mascotRect.bottom;
+
+            mascot.classList.toggle("drag-over", isOverMascot);
+
+        });
+
+
+        // Selesai drag.
+        item.addEventListener("pointerup", event => {
+
+            if (activeFood !== item) return;
+
+            const food = foodData[item.dataset.food];
+
+            const foodRect = item.getBoundingClientRect();
+            const mascotRect = mascot.getBoundingClientRect();
+
+            const droppedOnMascot =
+                foodRect.right > mascotRect.left &&
+                foodRect.left < mascotRect.right &&
+                foodRect.bottom > mascotRect.top &&
+                foodRect.top < mascotRect.bottom;
+
+            if (isDragging && droppedOnMascot && food) {
+                showMascotReaction(food);
+            }
+
+            if (isDragging) {
+                resetFood(item);
+            }
+
+            mascot.classList.remove("drag-over");
+
+            activeFood = null;
+            isDragging = false;
+
+        });
+
+
+        // Jika drag dibatalkan.
+        item.addEventListener("pointercancel", () => {
+
+            if (activeFood !== item) return;
+
+            resetFood(item);
+
+            mascot.classList.remove("drag-over");
+
+            activeFood = null;
+            isDragging = false;
+
+        });
+
+    });
+
+
+    // ==================================
+    // INISIALISASI DAN RESPONSIVE
+    // ==================================
+
+    // Atur posisi setelah semua elemen halaman selesai dimuat.
+    window.addEventListener("load", randomizeFoodPositions);
+
+    // Jika script dijalankan setelah halaman selesai dimuat.
+    if (document.readyState === "complete") {
+        randomizeFoodPositions();
+    }
+
+    // Atur ulang posisi ketika ukuran layar berubah.
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+
+            if (!activeFood) {
+                randomizeFoodPositions();
+            }
+
+        }, 200);
+
+    });
+
+})();
