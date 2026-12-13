@@ -108,11 +108,13 @@ catMascotButton.addEventListener("click", function() {
         message = "YEAY! Kamu balik lagi! Aku jadi senang deh! ฅ^•ﻌ•^ฅ";
         catBubble.classList.add("happy");
         catBubble.classList.remove("annoyed");
+
     } else if (clickCount === 5) {
         message = "WOI WOI! Jangan diklik terus! Aku bukan tombol lift 😾";
         catBubble.classList.add("annoyed");
         catBubble.classList.remove("happy");
         clickCount = 0;
+
     } else {
         let randomIndex;
 
@@ -580,6 +582,11 @@ compareCats();
 
     if (!playground || !foodModal || !mascot || !bubble) return;
 
+
+    // ==================================
+    // DATA MAKANAN KUCING
+    // ==================================
+
     const foodData = {
 
         salmon: {
@@ -697,7 +704,7 @@ compareCats();
         );
 
         const itemSize = isMobile ? 32 : 85;
-        const margin = isMobile ? 3 : 12;
+        const margin = isMobile ? 2 : 12;
 
         playground.style.height = pageHeight + "px";
 
@@ -734,7 +741,7 @@ compareCats();
 
             if (isMobile) {
 
-                // HP: hanya di sisi kiri dan kanan.
+                // HP: makanan hanya berada di pinggir layar.
                 const side = index % 2 === 0 ? "left" : "right";
 
                 if (side === "left") {
@@ -745,7 +752,7 @@ compareCats();
 
             } else {
 
-                // Desktop: posisi acak seperti desain awal.
+                // Desktop: posisi acak di sisi kiri dan kanan.
                 const edgeWidth = Math.min(140, pageWidth * 0.16);
 
                 const side = index % 2 === 0 ? "left" : "right";
@@ -770,6 +777,10 @@ compareCats();
             item.style.left = left + "px";
             item.style.top = top + "px";
 
+            // Simpan posisi awal untuk kebutuhan drag.
+            item.dataset.originalLeft = left;
+            item.dataset.originalTop = top;
+
         });
 
     }
@@ -791,9 +802,9 @@ compareCats();
 
         if (!item) return;
 
-        document.getElementById("foodModalImage").src =
-            item.querySelector("img").src;
+        const image = item.querySelector("img");
 
+        document.getElementById("foodModalImage").src = image.src;
         document.getElementById("foodModalImage").alt = food.name;
 
         document.getElementById("foodModalName").textContent = food.name;
@@ -825,9 +836,9 @@ compareCats();
     }
 
 
-    foodItems.forEach(item => {
+    foodItems.forEach(function(item) {
 
-        item.addEventListener("click", () => {
+        item.addEventListener("click", function() {
 
             if (item.dataset.wasDragged === "true") {
                 item.dataset.wasDragged = "false";
@@ -847,13 +858,13 @@ compareCats();
 
     closeFoodModal.addEventListener("click", closeFoodPopup);
 
-    foodModal.addEventListener("click", event => {
+    foodModal.addEventListener("click", function(event) {
         if (event.target === foodModal) {
             closeFoodPopup();
         }
     });
 
-    document.addEventListener("keydown", event => {
+    document.addEventListener("keydown", function(event) {
         if (event.key === "Escape") {
             closeFoodPopup();
         }
@@ -906,7 +917,7 @@ compareCats();
         bubble.textContent = food.reaction;
         bubble.classList.add("show");
 
-        reactionTimer = setTimeout(() => {
+        reactionTimer = setTimeout(function() {
 
             mascot.classList.remove(
                 "react-happy",
@@ -921,10 +932,25 @@ compareCats();
     }
 
 
-    foodItems.forEach(item => {
+    function isFoodOverMascot(item) {
+
+        const foodRect = item.getBoundingClientRect();
+        const mascotRect = mascot.getBoundingClientRect();
+
+        return (
+            foodRect.right > mascotRect.left &&
+            foodRect.left < mascotRect.right &&
+            foodRect.bottom > mascotRect.top &&
+            foodRect.top < mascotRect.bottom
+        );
+
+    }
+
+
+    foodItems.forEach(function(item) {
 
         // Mulai drag.
-        item.addEventListener("pointerdown", event => {
+        item.addEventListener("pointerdown", function(event) {
 
             if (event.button !== 0 && event.pointerType === "mouse") {
                 return;
@@ -950,7 +976,7 @@ compareCats();
 
 
         // Gerakan drag.
-        item.addEventListener("pointermove", event => {
+        item.addEventListener("pointermove", function(event) {
 
             if (activeFood !== item) return;
 
@@ -970,14 +996,7 @@ compareCats();
             item.style.left = originalLeft + dx + "px";
             item.style.top = originalTop + dy + "px";
 
-            const foodRect = item.getBoundingClientRect();
-            const mascotRect = mascot.getBoundingClientRect();
-
-            const isOverMascot =
-                foodRect.right > mascotRect.left &&
-                foodRect.left < mascotRect.right &&
-                foodRect.bottom > mascotRect.top &&
-                foodRect.top < mascotRect.bottom;
+            const isOverMascot = isFoodOverMascot(item);
 
             mascot.classList.toggle("drag-over", isOverMascot);
 
@@ -985,20 +1004,13 @@ compareCats();
 
 
         // Selesai drag.
-        item.addEventListener("pointerup", event => {
+        item.addEventListener("pointerup", function() {
 
             if (activeFood !== item) return;
 
             const food = foodData[item.dataset.food];
 
-            const foodRect = item.getBoundingClientRect();
-            const mascotRect = mascot.getBoundingClientRect();
-
-            const droppedOnMascot =
-                foodRect.right > mascotRect.left &&
-                foodRect.left < mascotRect.right &&
-                foodRect.bottom > mascotRect.top &&
-                foodRect.top < mascotRect.bottom;
+            const droppedOnMascot = isFoodOverMascot(item);
 
             if (isDragging && droppedOnMascot && food) {
                 showMascotReaction(food);
@@ -1017,11 +1029,13 @@ compareCats();
 
 
         // Jika drag dibatalkan.
-        item.addEventListener("pointercancel", () => {
+        item.addEventListener("pointercancel", function() {
 
             if (activeFood !== item) return;
 
-            resetFood(item);
+            if (isDragging) {
+                resetFood(item);
+            }
 
             mascot.classList.remove("drag-over");
 
@@ -1037,28 +1051,34 @@ compareCats();
     // INISIALISASI DAN RESPONSIVE
     // ==================================
 
-    // Atur posisi setelah semua elemen halaman selesai dimuat.
-    window.addEventListener("load", randomizeFoodPositions);
-
-    // Jika script dijalankan setelah halaman selesai dimuat.
-    if (document.readyState === "complete") {
+    // Atur posisi makanan satu kali setelah halaman selesai dimuat.
+    function initializeFoodPositions() {
         randomizeFoodPositions();
     }
+
+    if (document.readyState === "complete") {
+        initializeFoodPositions();
+    } else {
+        window.addEventListener("load", initializeFoodPositions, {
+            once: true
+        });
+    }
+
 
     // Atur ulang posisi ketika ukuran layar berubah.
     let resizeTimer;
 
-    window.addEventListener("resize", () => {
+    window.addEventListener("resize", function() {
 
         clearTimeout(resizeTimer);
 
-        resizeTimer = setTimeout(() => {
+        resizeTimer = setTimeout(function() {
 
             if (!activeFood) {
                 randomizeFoodPositions();
             }
 
-        }, 200);
+        }, 250);
 
     });
 
