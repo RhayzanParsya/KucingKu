@@ -11,14 +11,14 @@ const categoryFilter = document.getElementById("categoryFilter");
 const resultCount = document.getElementById("resultCount");
 
 function filterCats() {
-    const searchValue = searchInput.value.toLowerCase();
+    const searchValue = searchInput.value.toLowerCase().trim();
     const selectedCategory = categoryFilter.value;
 
-    let found = false;
     let visibleCount = 0;
 
     catCards.forEach(function(card) {
         const catName = card.dataset.name;
+
         const matchesSearch = catName.includes(searchValue);
         const matchesCategory =
             selectedCategory === "all" ||
@@ -26,14 +26,13 @@ function filterCats() {
 
         if (matchesSearch && matchesCategory) {
             card.style.display = "block";
-            found = true;
             visibleCount++;
         } else {
             card.style.display = "none";
         }
     });
 
-    noResults.style.display = found ? "none" : "block";
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
     resultCount.textContent = visibleCount + " Kucing Ditemukan";
 }
 
@@ -106,13 +105,16 @@ catMascotButton.addEventListener("click", function() {
 
     if (clickCount === 3) {
         message = "YEAY! Kamu balik lagi! Aku jadi senang deh! ฅ^•ﻌ•^ฅ";
+
         catBubble.classList.add("happy");
         catBubble.classList.remove("annoyed");
 
     } else if (clickCount === 5) {
         message = "WOI WOI! Jangan diklik terus! Aku bukan tombol lift 😾";
+
         catBubble.classList.add("annoyed");
         catBubble.classList.remove("happy");
+
         clickCount = 0;
 
     } else {
@@ -320,6 +322,7 @@ catCards.forEach(function(card) {
 
         modalImage.src = image.src;
         modalImage.alt = name;
+
         modalName.textContent = name;
         modalDescription.textContent = description;
 
@@ -1065,34 +1068,19 @@ compareCats();
 
 
     // ==================================
-    // RESPONSIVE RESIZE FIX
+    // RESPONSIVE ORIENTATION FIX
     // ==================================
 
-    // Simpan lebar layar saat pertama kali posisi dibuat.
-    let lastScreenWidth = window.innerWidth;
+    // Tidak menggunakan window resize.
+    // Browser HP dapat mengubah ukuran viewport ketika scroll.
+    // Posisi makanan hanya diacak ulang ketika orientasi berubah.
 
-    let resizeTimer;
+    window.addEventListener("orientationchange", function() {
 
-    window.addEventListener("resize", function() {
-
-        const currentWidth = window.innerWidth;
-
-        // Abaikan resize yang hanya mengubah tinggi viewport.
-        // Ini mencegah ikon makanan berpindah saat scroll di HP.
-        if (currentWidth === lastScreenWidth) {
-            return;
-        }
-
-        clearTimeout(resizeTimer);
-
-        resizeTimer = setTimeout(function() {
+        setTimeout(function() {
 
             if (!activeFood) {
-
-                lastScreenWidth = window.innerWidth;
-
                 randomizeFoodPositions();
-
             }
 
         }, 300);
