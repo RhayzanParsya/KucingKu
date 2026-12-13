@@ -686,6 +686,19 @@ compareCats();
             serving: "JANGAN DIBERIKAN",
             safe: false,
             reaction: "MEONG! Jauhkan bawang dariku! Itu beracun! 🚫"
+        },
+
+        // MAKANAN BARU: UBI BAKAR
+        sweetPotato: {
+            name: "Ubi Bakar",
+            status: "Aman dalam jumlah kecil",
+            description: "Ubi jalar yang sudah matang dan polos umumnya tidak beracun bagi kucing. Namun, kucing tidak membutuhkan ubi sebagai makanan utama karena kebutuhan nutrisinya berasal dari protein hewani.",
+            preference: "Tergantung kucing",
+            positive: "Mengandung serat dan karbohidrat",
+            negative: "Terlalu banyak dapat mengganggu pencernaan",
+            serving: "Matang, tanpa kulit keras, gula, garam, mentega, atau topping. Berikan sedikit saja sesekali.",
+            safe: true,
+            reaction: "MEONG! Ubi bakar?! Aku mau coba sedikit! 🍠"
         }
 
     };
