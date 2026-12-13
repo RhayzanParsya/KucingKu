@@ -1048,10 +1048,9 @@ compareCats();
 
 
     // ==================================
-    // INISIALISASI DAN RESPONSIVE
+    // INISIALISASI POSISI MAKANAN
     // ==================================
 
-    // Atur posisi makanan satu kali setelah halaman selesai dimuat.
     function initializeFoodPositions() {
         randomizeFoodPositions();
     }
@@ -1065,20 +1064,38 @@ compareCats();
     }
 
 
-    // Atur ulang posisi ketika ukuran layar berubah.
+    // ==================================
+    // RESPONSIVE RESIZE FIX
+    // ==================================
+
+    // Simpan lebar layar saat pertama kali posisi dibuat.
+    let lastScreenWidth = window.innerWidth;
+
     let resizeTimer;
 
     window.addEventListener("resize", function() {
+
+        const currentWidth = window.innerWidth;
+
+        // Abaikan resize yang hanya mengubah tinggi viewport.
+        // Ini mencegah ikon makanan berpindah saat scroll di HP.
+        if (currentWidth === lastScreenWidth) {
+            return;
+        }
 
         clearTimeout(resizeTimer);
 
         resizeTimer = setTimeout(function() {
 
             if (!activeFood) {
+
+                lastScreenWidth = window.innerWidth;
+
                 randomizeFoodPositions();
+
             }
 
-        }, 250);
+        }, 300);
 
     });
 
